@@ -1,0 +1,505 @@
+:root {
+    /* Enhanced Earthy/Minimalist Gray-Green Theme */
+    --body-bg: #cad2c5; /* Light Gray/Green - Main Background */
+    --card-bg: #afb6ab; /* Medium Gray/Green - Main Card/Panel Color */
+    --input-bg: #e8ebe7; /* Very Light Highlight - Input Background */
+    --text-color: #2d3536; /* Very Dark Slate - High Contrast Text */
+    --placeholder-color: #8c9595; /* Muted Gray/Green - Placeholder/Muted Text */
+    --accent-color: #4a5759; /* Dark Slate Blue/Gray - Primary Button/Accent */
+    --link-color: #687a7c; /* Soft Dark Gray-Green - Secondary Links */
+    --border-radius: 10px;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    background-color: var(--body-bg);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- Main Layout Structure --- */
+.main-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05); 
+}
+
+/* --- Carousel Panel (Left) --- */
+.carousel-panel {
+    flex: 1;
+    min-width: 450px;
+    position: relative;
+    background-color: var(--card-bg);
+}
+
+.carousel-header {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    right: 25px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color); 
+}
+
+.back-to-website {
+    color: var(--link-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 8px 15px;
+    border-radius: 50px; 
+    border: 1px solid var(--link-color);
+    background-color: transparent;
+    transition: all 0.3s;
+}
+
+.back-to-website:hover {
+    background-color: rgba(74, 87, 89, 0.1); /* Slight accent overlay */
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.slideshow-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.mySlides {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.mySlides img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+
+.mySlides.active {
+    opacity: 1;
+}
+
+.carousel-caption {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    padding: 0 40px;
+    width: 100%;
+    text-align: left;
+    font-size: 1.7rem; 
+    font-weight: 600;
+    color: var(--text-color);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); /* Lighter shadow for light background */
+    z-index: 10;
+}
+
+/* Dots */
+.dots-container {
+    position: absolute;
+    bottom: 25px;
+    left: 40px;
+    z-index: 10;
+    text-align: left;
+}
+.dot {
+  cursor: pointer;
+  height: 8px;
+  width: 8px;
+  margin: 0 4px;
+  background-color: var(--placeholder-color);
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.dot.active {
+  background-color: var(--accent-color);
+}
+.dot:hover {
+  background-color: var(--accent-color);
+}
+
+
+/* --- Form Panel (Right) --- */
+.form-panel {
+    flex: 1;
+    min-width: 450px;
+    padding: 50px; 
+    background-color: var(--body-bg); /* Use body-bg for slight contrast with carousel */
+    min-height: 650px; 
+    position: relative; 
+}
+
+.container {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+.form-title {
+    font-size: 2.2rem;
+    font-weight: 600;
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+.existing-account {
+    font-size: 0.95rem;
+    color: var(--link-color);
+    margin-bottom: 30px;
+}
+
+.text-link {
+    background: none;
+    border: none;
+    color: var(--link-color);
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: color 0.3s, text-decoration 0.3s;
+}
+.text-link:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+/* Input Styles */
+.input-row {
+    display: flex;
+    gap: 15px; 
+    margin-bottom: 15px; 
+}
+
+.input-group {
+    padding: 5px 0;
+    position: relative;
+    width: 100%;
+}
+
+.input-group.half-width {
+    flex: 1;
+}
+
+input {
+    color: var(--text-color);
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid var(--placeholder-color); 
+    border-radius: var(--border-radius);
+    padding: 16px 18px; 
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 1px var(--accent-color);
+    background-color: var(--input-bg);
+}
+
+/* Placeholder color styling */
+input::placeholder {
+    color: var(--placeholder-color);
+}
+
+label {
+    display: none; 
+}
+
+/* Custom styles for the terms and conditions checkbox */
+.terms-group {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    font-size: 0.9rem;
+}
+.terms-group input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--placeholder-color);
+    border-radius: 3px;
+    margin-right: 10px;
+    cursor: pointer;
+    position: relative;
+    background-color: var(--input-bg);
+}
+
+.terms-group input[type="checkbox"]:checked {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.terms-group input[type="checkbox"]:checked::after {
+    content: '\f00c'; 
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--body-bg); /* Use the lightest color for the checkmark */
+    font-size: 12px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.terms-group .terms-label {
+    display: inline;
+    color: var(--link-color);
+    cursor: pointer;
+}
+.terms-group .terms-label a {
+    color: var(--link-color);
+    text-decoration: underline;
+    transition: color 0.3s;
+}
+.terms-group .terms-label a:hover {
+    color: var(--accent-color);
+}
+
+
+/* --- Password Toggle Icon Style --- */
+.password-group {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--placeholder-color);
+    font-size: 1rem;
+    z-index: 10;
+    transition: color 0.2s;
+}
+.toggle-password:hover {
+    color: var(--accent-color);
+}
+
+.recover {
+    text-align: right;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+.recover a {
+    text-decoration: none;
+    color: var(--link-color);
+    transition: color 0.3s;
+}
+.recover a:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+/* Submit Button (Create account / Sign In) */
+.btn {
+    font-size: 1.1rem;
+    padding: 16px 0; 
+    border-radius: var(--border-radius);
+    outline: none;
+    border: none;
+    width: 100%;
+    background: var(--accent-color); 
+    color: var(--body-bg); /* Use light background color for high-contrast text on dark button */
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+    margin-top: 10px;
+}
+.btn:hover {
+    background: #394244; /* Slightly darker shade of accent on hover */
+}
+
+
+/* --- Password Recovery Modal Styles --- */
+
+.container-modal {
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Softer overlay for light theme */
+    z-index: 100;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.form-modal-content {
+    background-color: var(--body-bg);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    width: 100%;
+    max-width: 350px; 
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.form-modal-content .form-instruction {
+    color: var(--link-color);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.form-modal-content .form-title {
+    margin-top: 0;
+    font-size: 1.8rem;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: var(--link-color);
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: var(--text-color);
+}
+
+.form-modal-content .input-group {
+    margin-bottom: 20px;
+}
+.form-modal-content .btn {
+    margin-top: 0; 
+}
+
+/* --- Separate Password Reset Page Style (reset_password.php) --- */
+.reset-container {
+    max-width: 450px;
+    padding: 50px;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.reset-container h2 {
+    margin-bottom: 25px;
+    color: var(--text-color);
+    font-size: 2rem;
+}
+.reset-container .input-group {
+    margin-bottom: 20px;
+}
+.reset-container a.text-link {
+    text-decoration: none;
+    font-size: 1rem;
+    color: var(--link-color);
+    font-weight: normal;
+}
+.reset-container a.text-link:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+/* --- Media Query for Mobile Layout --- */
+@media (max-width: 800px) {
+    .main-wrapper {
+        flex-direction: column;
+        max-width: 450px;
+    }
+    
+    .carousel-panel {
+        order: 2; 
+        min-height: 250px;
+        min-width: unset;
+        border-radius: 0 0 var(--border-radius) var(--border-radius);
+    }
+    
+    .form-panel {
+        order: 1; 
+        min-width: unset;
+        min-height: auto; 
+        padding: 40px 30px; 
+    }
+    
+    .carousel-header {
+        position: static;
+        padding: 20px;
+        background-color: var(--card-bg); 
+    }
+
+    .carousel-panel .slideshow-container {
+        height: 200px;
+    }
+    
+    .mySlides img {
+        border-radius: 0;
+    }
+
+    .carousel-caption {
+        bottom: 20px;
+        font-size: 1.4rem;
+        padding: 0 20px;
+    }
+
+    .dots-container {
+        bottom: 10px;
+        left: 20px;
+    }
+    
+    .input-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .input-group.half-width {
+        width: 100%;
+    }
+
+    .container-modal {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.4);
+    }
+    
+    .form-modal-content {
+        margin: auto;
+    }
+}

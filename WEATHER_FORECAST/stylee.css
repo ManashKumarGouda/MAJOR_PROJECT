@@ -1,0 +1,434 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+* {
+  margin: 0px;
+  padding: 0px;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+  /* Default text color is black for the light theme */
+  color: #000000; 
+  font-size: large;
+  text-decoration: none;
+}
+
+body {
+  height: 100vh;
+  /* Reverted: Light body background */
+  background-color: #afb6ab; 
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  /* Navigation bar color: #cad2c5 */
+  background-color: #cad2c5; 
+  padding: 1rem 2.5rem;
+  color: #000000;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navbar a {
+  /* Dark link color */
+  color: #000000; 
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #888686;
+}
+.container{
+  /* Updated to center content both horizontally and vertically */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  background:#fff;
+  width:450px;
+  padding:1.5rem;
+  margin:50px auto;
+  border-radius:10px;
+  box-shadow:0 20px 35px rgba(0,0,1,0.9);
+}
+.weather-input{
+  width: 25%;
+  position: fixed;
+  inset: 0;
+  /* Light weather input background */
+  background: #cad2c5; 
+  padding: 1rem 2.5rem;
+  padding-top: 3rem;
+}
+
+/* Ensure text in the weather-input panel (like temperature/description) is dark for visibility */
+.weather-input .feelsLike,
+.weather-input .description,
+.weather-input .date,
+.weather-input .city,
+.weather-input .temperature {
+    color: #000000;
+}
+
+.weatherIcon{
+  background-position: 50% !important;
+  background-repeat: no-repeat !important;
+  background-size: contain;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 25%;
+  margin: 2rem auto;
+}
+.input-group{
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 2rem 0;
+  color: #16213e;
+}
+
+.input-group input{
+  background: #f8f8f8;
+  color: #1a1a2e;
+  text-transform: capitalize;
+  padding: 1rem;
+  font-size: 15px;
+  border-radius: 6px;
+  width: 100%;
+  outline: none;
+  border: none;
+}
+
+.input-group .converter{
+  position: absolute;
+  right: 45px;
+  border: none;
+  outline: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #16213e;
+}
+
+.input-group .fa-search{
+  position: absolute;
+  right: 15px;
+  color: #16213e;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.weather-output{
+  width: 75%;
+  position: fixed;
+  inset: 0;
+  margin-left: 25%;
+  padding: 2rem;
+  padding-top: 3.5rem;
+  /* UPDATED: Background matches body color */
+  background: #afb6ab; 
+  overflow: auto;
+}
+
+/* UPDATED: Force all primary text in the results area to be black */
+.weather-output .heading,
+.weather-output .Logout,
+.weather-output .Logout a {
+    color: #000000;
+}
+
+.heading{
+font-size: larger;
+}
+
+.weather-input .feelsLike,
+.weather-input .description,
+.weather-input .date,
+.weather-input .city{
+  padding: 10px 0;
+}
+.temperature{
+  font-size: 5rem;
+  text-align: center;
+  display: flex;
+  font-weight: 300;
+}
+
+.temperature span{
+  font-size: 2rem;
+  margin-top: 20px;
+}
+.Highlights{
+  display: grid;
+  grid-template-columns: repeat(3, 345px);
+  grid-auto-flow: row;
+  row-gap: 1rem;
+  column-gap: 15px;
+  margin-bottom: 2rem;
+}
+
+/* Style for the 24-Hour Hourly Forecast (2 rows of 4) */
+.HourlyForecast {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: row;
+    row-gap: 1rem;
+    column-gap: 15px;
+    margin-bottom: 2rem;
+}
+
+/* Highlights and Forecast Cards: Changed from dark to #cad2c5 */
+.Highlights div,
+.HourlyForecast div, 
+.DailyForecast div {
+    display: grid;
+    min-height: 150px; 
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
+    text-align: center;
+    background-color: #cad2c5; /* Light card background, matches navbar/input */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px;
+    padding: 0.5rem;
+    overflow: auto;
+}
+
+/* Ensure all elements inside the cards are dark text */
+.Highlights div *,
+.HourlyForecast div *, 
+.DailyForecast div * {
+    color: #000000; /* Dark text for contrast on light card background */
+}
+
+
+.HourlyForecast div:hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.HourlyForecast .forecast-desc {
+  font-size: 14px;
+  margin-top: 5px;
+  word-wrap: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.HourlyForecast div span {
+    font-size: 18px;
+    font-weight: 600;
+    display: block;
+    margin-top: 5px;
+}
+/* End of Hourly Forecast Styles */
+
+
+/* Style for the 5-Day Daily Forecast */
+.DailyForecast {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* Enforces a single row for 5 days */
+  grid-auto-flow: row;
+  row-gap: 1rem;
+  column-gap: 15px;
+}
+
+.DailyForecast div:hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform: scale(1.1);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.DailyForecast .forecast-desc {
+  font-size: 14px;
+  margin-top: 5px;
+  word-wrap: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.DailyForecast div span {
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    word-wrap: break-word;
+}
+/* End of Daily Forecast Styles */
+
+
+.Highlights div{
+    height: 155px;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
+    text-align: center;
+    background-color: #cad2c5;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px;
+    padding: 1rem;
+}
+
+.Highlights i{
+    font-size: 45px;
+}
+
+.sun{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sun span{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    gap: 10px;
+}
+
+.humidity:hover,
+.wind-speed:hover,
+.sun:hover,
+.cloud:hover,
+.uv-index:hover,
+.pressure:hover{
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform: scale(1.1);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+.about {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+  padding-top: 100px;
+  
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3,375px);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 5%;
+}
+
+.about-col {
+  border-radius: 10px;
+  font-size: medium;
+  margin-bottom: 5%;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  text-align: left;
+  /* Reverted: Light about section background */
+  background-color: #cad2c5; 
+  padding: 30px;
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Ensure text in the about section is dark */
+.about-col * {
+    color: #000000;
+}
+
+
+.about-col img {
+  width: 100%;
+  height: 50%;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.about-col p {
+  padding: 0;
+}
+
+.about-col h3 {
+  margin-top: 16px;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.about-col:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+.social-icons {
+    margin-top: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.social-icons a {
+   font-size: 24px;
+    margin: 0 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Ensure social icon links are dark */
+.social-icons a i {
+    color: #000000;
+}
+
+.social-icons :hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform: scale(1.2);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.info-container{
+    background:#fff;
+    text-align: center;
+    width:450px;
+    padding:1.5rem;
+    margin:100px auto;
+    border-radius:10px;
+    box-shadow:0 20px 35px rgba(0,0,1,0.9);
+}
+.profile-info {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.profile-info p {
+  font-size: 1.2rem;
+  margin: 1rem 0;
+  padding: 0.5rem;
+  background-color: #cad2c5;
+  border-radius: 5px;
+}
+
+.profile-info span {
+  font-weight: bold;
+  color: #000000;
+}
+
+.logout-btn {
+  background-color: #cad2c5;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 2rem;
+  font-size: 1rem;
+}
+
+.logout-btn:hover {
+  background-color: #c0c0c0;
+}
